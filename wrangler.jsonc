@@ -1,0 +1,9 @@
+{
+  "name": "duwork-cashflow",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./dist",
+    // Every path is served by index.html, as in netlify.toml.
+    "not_found_handling": "single-page-application"
+  }
+}

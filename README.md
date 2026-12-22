@@ -127,7 +127,12 @@ pnpm preview     # needed to try offline use; the dev server has no service work
 ## Deployment
 
 `netlify.toml` is ready for Netlify. **Create a new site for this project**; it is separate from
-finance-app. On another host, keep three things:
+finance-app.
+
+`wrangler.jsonc` is ready for Cloudflare Workers Builds: build command `pnpm run build`, deploy command
+`npx wrangler deploy`. Set the `VITE_*` values as **build** variables there.
+
+On another host, keep three things:
 
 - Every path rewrites to `/index.html` with status 200.
 - `sw.js` is never cached.
