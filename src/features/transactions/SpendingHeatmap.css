@@ -1,0 +1,33 @@
+/* Heatmap */
+.heatmap { display: flex; flex-direction: column; gap: var(--space-3); }
+.heatmap__head { display: flex; align-items: center; justify-content: space-between; }
+.heatmap__title { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.heatmap__clear { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.75rem; }
+.heatmap__scroll { max-width: 100%; }
+/* The grid fills its container instead of laying out fixed 12px cells: at that
+   size 26 weeks came to ~387px, which overflowed and scrolled on a phone while
+   occupying barely half the column on a desktop.
+   grid-auto-flow keeps the week count out of the CSS - the columns come from
+   however many the component renders. */
+.heatmap__grid {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  gap: 3px; padding-bottom: 2px;
+}
+.heatmap__col { display: grid; grid-auto-rows: 1fr; gap: 3px; min-width: 0; }
+.heat-cell {
+  width: 100%; height: auto; aspect-ratio: 1; min-width: 0;
+  /* Proportional radius so the corners stay in scale as the cells grow. */
+  border-radius: 22%;
+  border: none; padding: 0; background: var(--heat-0);
+}
+.heat-cell--pad { background: transparent; }
+.heat-cell--l0 { background: var(--heat-0); }
+.heat-cell--l1 { background: var(--heat-1); }
+.heat-cell--l2 { background: var(--heat-2); }
+.heat-cell--l3 { background: var(--heat-3); }
+.heat-cell--l4 { background: var(--heat-4); }
+.heat-cell--selected { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+.heatmap__legend { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 0.7rem; }
+.heatmap__legend .heat-cell {
+  width: 12px; height: 12px; aspect-ratio: auto; flex: none; border-radius: 3px;
+}

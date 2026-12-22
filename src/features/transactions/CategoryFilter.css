@@ -1,0 +1,24 @@
+/* Category filter */
+.cat-filter { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+.cat-filter__row { display: inline-flex; align-items: center; gap: 0.4rem; padding-bottom: 2px; }
+.cat-filter__slot { display: inline-flex; align-items: center; gap: 0.4rem; }
+.cat-filter__divider { width: 1px; height: 20px; background: var(--line); }
+.cat-filter__chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  border-radius: var(--radius-pill); padding: 0.35rem 0.85rem; font-size: 0.8rem;
+  min-height: 34px; white-space: nowrap;
+}
+.cat-filter__chip--expense { border-left: 3px solid var(--expense); }
+.cat-filter__chip--income { border-left: 3px solid var(--income); }
+.cat-filter__chip.active {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600;
+}
+
+/* Reveals the chips past the limit. Dashed so it reads as a control over the
+   row rather than one more category in it. */
+.cat-filter__more {
+  border: 1px dashed var(--line); background: transparent; color: var(--muted);
+  border-radius: var(--radius-pill); padding: 0.35rem 0.85rem; font-size: 0.8rem;
+  min-height: 34px; white-space: nowrap;
+}
+@media (hover: hover) { .cat-filter__more:hover { border-color: var(--muted); } }

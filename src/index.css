@@ -1,0 +1,150 @@
+/* Satoshi, self-hosted. A CDN would be a render-blocking cross-origin request,
+   and the service worker deliberately leaves cross-origin GETs alone, so a
+   CDN font would never be cached and the app would lose its typeface offline.
+   The variable file covers 300-900 in one 42KB request - smaller than the
+   three static weights it replaces, and it gives a real 600 rather than
+   snapping up to 700, which is what the UI actually uses. */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi-variable.woff2') format('woff2-variations');
+  font-weight: 300 900;
+  font-style: normal;
+  /* swap, not block: text paints immediately in the fallback rather than
+     staying invisible while the font loads. */
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #111111;
+  --muted: #6b7280;
+  --line: #ececec;
+  --accent: #111111;
+  --on-accent: #ffffff;
+  --accent-strong: #111111;
+  --income: #157f3b;
+  --expense: #b23b3b;
+  --heat-0: #eef0f1;
+  --heat-1: #cfe6d6;
+  --heat-2: #94cfa8;
+  --heat-3: #4fa971;
+  --heat-4: #1f7a44;
+  --radius: 12px;
+  --max: 720px;
+
+  /* One 4px-based scale, so every gap in the app is a multiple of the same
+     unit instead of an ad-hoc rem value picked per component. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Radius narrows as elements nest: a chip inside a card inside the page. */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --ease: 160ms cubic-bezier(0.2, 0, 0, 1);
+
+  --hero-bg: #111111;
+  --hero-text: #ffffff;
+  --hero-border: transparent;
+
+  /* Categorical slots for the breakdown ring, in fixed order. Validated with
+     the dataviz palette checker against this surface: worst adjacent CVD
+     dE 9.1 and normal-vision dE 19.6, both clear of their floors. Slots 3, 4
+     and 5 fall under 3:1 contrast here, which is why the legend always carries
+     the name and the figure rather than leaning on colour. */
+  --cat-0: #2a78d6;
+  --cat-1: #eb6834;
+  --cat-2: #1baf7a;
+  --cat-3: #eda100;
+  --cat-4: #e87ba4;
+  --cat-5: #008300;
+  --cat-other: #9aa1a8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0f1113; --surface: #16191c; --text: #f3f4f6; --muted: #9aa1a8;
+    --line: #23272b; --accent: #f3f4f6; --income: #4ccf7f; --expense: #e57373;
+    --on-accent: #111111; --accent-strong: #f3f4f6;
+    --heat-0: #23272b; --heat-1: #1e3a2a; --heat-2: #2f6d47; --heat-3: #3fa066; --heat-4: #57cf86;
+    --hero-bg: #1d2126; --hero-text: #f3f4f6; --hero-border: #2b3036;
+    /* The same six hues re-stepped for the dark surface, not an inversion.
+       Validated separately: worst adjacent CVD dE 8.4, and all six clear 3:1. */
+    --cat-0: #3987e5; --cat-1: #d95926; --cat-2: #199e70;
+    --cat-3: #c98500; --cat-4: #d55181; --cat-5: #008300;
+    --cat-other: #6b7280;
+  }
+}
+:root[data-theme='dark'] {
+    --bg: #0f1113; --surface: #16191c; --text: #f3f4f6; --muted: #9aa1a8;
+    --line: #23272b; --accent: #f3f4f6; --income: #4ccf7f; --expense: #e57373;
+    --on-accent: #111111; --accent-strong: #f3f4f6;
+    --heat-0: #23272b; --heat-1: #1e3a2a; --heat-2: #2f6d47; --heat-3: #3fa066; --heat-4: #57cf86;
+    --hero-bg: #1d2126; --hero-text: #f3f4f6; --hero-border: #2b3036;
+    /* The same six hues re-stepped for the dark surface, not an inversion.
+       Validated separately: worst adjacent CVD dE 8.4, and all six clear 3:1. */
+    --cat-0: #3987e5; --cat-1: #d95926; --cat-2: #199e70;
+    --cat-3: #c98500; --cat-4: #d55181; --cat-5: #008300;
+    --cat-other: #6b7280;
+  }
+
+/* Derived from the chosen accent, in CSS rather than script so there is one
+   place the ramp is defined. color-mix in oklab is already used elsewhere in
+   this stylesheet, so this adds no new requirement. */
+:root[data-accent] {
+  --heat-1: color-mix(in oklab, var(--accent) 22%, var(--heat-0));
+  --heat-2: color-mix(in oklab, var(--accent) 46%, var(--heat-0));
+  --heat-3: color-mix(in oklab, var(--accent) 72%, var(--heat-0));
+  --heat-4: var(--accent);
+  --hero-bg: var(--accent);
+  --hero-text: var(--on-accent);
+  --hero-border: transparent;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; cursor: pointer; }
+/* Form controls do not inherit the page font on their own, so without this the
+   inputs and selects would keep rendering in the system font next to Satoshi.
+   Every one of them sets its own font-size, so inheriting the shorthand here
+   changes the family without resizing anything. */
+input, select, textarea { font: inherit; }
+/* Keyboard focus was invisible everywhere. One ring, drawn outside the
+   element so it never shifts layout. */
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+/* Interactive surfaces respond to hover and to press. The press state is a
+   translate rather than a scale so text stays pixel-aligned while it moves. */
+button, .txn-card, .account-row {
+  transition: background-color var(--ease), border-color var(--ease),
+              color var(--ease), transform var(--ease), opacity var(--ease);
+}
+@media (hover: hover) {
+  button:hover:not(:disabled) { opacity: 0.85; }
+}
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: 0.5; cursor: default; }
+/* Motion is decoration here; the states still read without it. */
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}
+/* Every small uppercase label in the app, previously drifting across three
+   sizes and two tracking values. */
+.summary__label, .summary__period, .heatmap__title,
+.txn-group__heading, .accounts__title, .owner-group__name {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+  font-weight: 500; color: var(--muted);
+}

@@ -1,0 +1,67 @@
+/* Form */
+.txn-form { display: flex; flex-direction: column; gap: var(--space-4); }
+.txn-form label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; color: var(--muted); }
+.txn-form input,
+.txn-form select {
+  font-size: 1rem; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: var(--radius-md);
+  padding: var(--space-3); min-height: 44px; width: 100%;
+}
+/* Native select chrome ignores the border radius, font and background on most
+   platforms, so the control is drawn from scratch and the chevron supplied as
+   a background image - a select cannot carry pseudo-elements to draw one. */
+.txn-form select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 18px;
+}
+/* The chevron colour is baked into the data URI and cannot read a CSS
+   variable, so the dark palette needs its own copy. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .txn-form select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa1a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+}
+:root[data-theme='dark'] .txn-form select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa1a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+/* An option list is painted by the OS, not the page; without this it inherits
+   nothing and can render dark-on-dark in some browsers. */
+.txn-form select option { background: var(--bg); color: var(--text); }
+.type-switch, .amount-input { display: flex; }
+.type-switch { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.type-switch__btn { flex: 1; border: none; background: var(--bg); color: var(--muted); padding: 0.6rem; min-height: 44px; }
+.type-switch__btn.active { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.amount-input { align-items: center; gap: 0.5rem; border: 1px solid var(--line); border-radius: 10px; padding: 0 0.75rem; }
+.amount-input__prefix { color: var(--muted); }
+.amount-input input { border: none; padding-left: 0; font-size: 1.4rem; font-weight: 600; flex: 1; }
+.form-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; padding-top: var(--space-2); }
+.btn { border-radius: 10px; padding: 0.7rem 1.1rem; min-height: 44px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.btn--primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.btn--secondary { background: var(--bg); }
+.btn--danger { color: var(--expense); border-color: var(--expense); margin-left: auto; }
+.btn:disabled { opacity: 0.5; }
+
+/* Category picker inside the allocation form. Its own chip rather than
+   .cat-filter__chip: that one is scoped to the filter row and carries
+   income/expense edge colouring this picker has no use for. */
+.alloc-form__categories { border: none; padding: 0; margin: 0; min-width: 0; }
+.alloc-form__categories legend {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+  font-weight: 500; color: var(--muted); padding: 0 0 var(--space-2);
+}
+.alloc-form__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.alloc-form__chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  border-radius: var(--radius-pill); padding: 0.35rem 0.85rem; font-size: 0.8rem;
+  min-height: 34px; white-space: nowrap;
+}
+.alloc-form__chip.active {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600;
+}
+.alloc-form__chip:disabled { opacity: 0.4; }
+.alloc-form__hint { margin: var(--space-2) 0 0; font-size: 0.75rem; color: var(--muted); }

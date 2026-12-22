@@ -1,0 +1,5 @@
+/* LanguageSwitch.tsx: `.lang-switch` group of `.lang-switch__btn` toggle
+   buttons (active variant plain `.active`, matching .type-switch__btn). */
+.lang-switch { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang-switch__btn { border: none; background: var(--bg); color: var(--muted); padding: 0.25rem 0.6rem; font-size: 0.75rem; }
+.lang-switch__btn.active { background: var(--accent); color: var(--on-accent); font-weight: 600; }
